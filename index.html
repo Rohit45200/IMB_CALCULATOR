@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+</html>
+
+<body>
+    <main class="container" role="main" aria-labelledby="title">
+        <header>
+            <div>
+                <h1 id="title">BMI Calculator</h1>
+                <p>Weight vs Height se Body Mass Index nikaal kar category dikhata hai — sehat ka first check.</p>
+            </div>
+            <div class="hint">Units: metric (kg / cm) or imperial (lb / in)</div>
+        </header>
+
+        <!-- LEFT: FORM -->
+        <section class="card form" aria-labelledby="form-heading">
+            <h2 id="form-heading" style="margin:0 0 0.6rem 0;font-size:1rem;">Enter your details</h2>
+
+            <div class="row">
+                <div style="flex:1">
+                    <label for="weight">Weight</label>
+                    <input type="number" id="weight" inputmode="decimal" placeholder="e.g. 72" min="0" step="any"
+                        aria-describedby="weight-desc">
+                    <div id="weight-desc" class="hint">Enter numeric value (no units here — unit chosen below)</div>
+                </div>
+
+                <div style="width:160px">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" inputmode="numeric" placeholder="e.g. 21" min="1" max="120" step="1">
+                </div>
+            </div>
+
+            <div class="row">
+                <div style="flex:1">
+                    <label for="height">Height</label>
+                    <input type="number" id="height" inputmode="decimal" placeholder="e.g. 175" min="0" step="any"
+                        aria-describedby="height-desc">
+                    <div id="height-desc" class="hint">If metric: height in centimetres. If imperial: inches.</div>
+                </div>
+
+                <div style="width:160px">
+                    <label for="sex">Sex (optional)</label>
+                    <select id="sex" aria-label="sex">
+                        <option value="">Prefer not to say</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:0.25rem;">
+                <div>
+                    <div class="unit-toggle" role="tablist" aria-label="Unit selector">
+                        <button id="metricBtn" class="active" role="tab" aria-selected="true">Metric (kg / cm)</button>
+                        <button id="imperialBtn" role="tab" aria-selected="false">Imperial (lb / in)</button>
+                    </div>
+                </div>
+
+                <div class="actions" aria-hidden="false">
+                    <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+                    <button class="btn primary" id="calcBtn" type="button">Calculate</button>
+                </div>
+            </div>
+
+            <div id="error" class="error" role="alert" style="display:none;margin-top:0.6rem;"></div>
+
+            <div style="margin-top:0.8rem;">
+                <small class="note">Note: BMI is a simple screening tool. It does not measure body fat directly and may
+                    be misleading for athletes, elderly, or people with unusual body composition. For medical advice,
+                    consult a doctor.</small>
+            </div>
+        </section>
+
+        <!-- RIGHT: RESULT -->
+        <aside class="card result" aria-labelledby="result-heading">
+            <h2 id="result-heading" style="margin:0 0 0.3rem 0;font-size:1rem;">Result</h2>
+
+            <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                <div class="bmi-value">
+                    <div>
+                        <div class="hint">Your BMI</div>
+                        <p id="bmi" class="big" aria-live="polite">—</p>
+                    </div>
+                    <div style="width:140px;">
+                        <div id="category" class="category" aria-live="polite" style="display:none">—</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="hint">Interpretation</div>
+                    <div id="interpretation" class="guide" aria-live="polite">Enter weight and height, then click
+                        Calculate.</div>
+                </div>
+
+                <div>
+                    <div class="hint">Progress</div>
+                    <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+                </div>
+            </div>
+
+            <div style="margin-top:0.6rem;">
+                <div class="hint" style="font-weight:700;margin-bottom:0.3rem;">BMI Categories (WHO standard)</div>
+                <ul class="guide" style="margin:0 0 0.5rem 1rem;padding:0;">
+                    <li>Underweight: BMI &lt; 18.5</li>
+                    <li>Normal weight: 18.5 — 24.9</li>
+                    <li>Overweight: 25.0 — 29.9</li>
+                    <li>Obesity: ≥ 30.0</li>
+                </ul>
+                <small class="note">For adults only. For children/teenagers use age/sex specific charts.</small>
+            </div>
+
+            <footer style="margin-top:auto;">
+                <small>Built with ❤️ by Rohit — Responsive and accessible example.</small>
+            </footer>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
